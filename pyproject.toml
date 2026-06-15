@@ -1,0 +1,33 @@
+[project]
+name = "clipici-mcp"
+version = "0.1.1"
+description = "MCP server for Clipici — turn long videos into captioned viral clips from any MCP client."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Clipici" }]
+keywords = ["mcp", "clipici", "video", "clips", "captions", "tiktok", "reels", "shorts"]
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+clipici-mcp = "clipici_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clipici_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.magia187/clipici-mcp",
+  "description": "Turn long videos into captioned, viral-ready short clips (Romanian-first) from any MCP client.",
+  "version": "0.1.1",
+  "websiteUrl": "https://clipici.ro/integrari",
+  "repository": {
+    "url": "https://github.com/magia187/clipici-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "clipici-mcp",
+      "version": "0.1.1",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "CLIPICI_API_KEY",
+          "description": "Your Clipici API key (clpc_live_...), generated in the dashboard at Setări -> Chei API",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.clipici.ro/mcp" }
+  ]
+}
